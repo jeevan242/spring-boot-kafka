@@ -1,0 +1,38 @@
+docker exec -it kafka bash
+
+create:
+/opt/kafka/bin/kafka-topics.sh --create --topic my-topic --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1
+
+list:
+/opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:9092
+
+describe:
+/opt/kafka/bin/kafka-topics.sh --describe --bootstrap-server localhost:9092
+
+
+kafka:/$ ls /opt/kafka/bin
+connect-distributed.sh	      kafka-client-metrics.sh	       kafka-consumer-groups.sh     kafka-features.sh	      kafka-metadata-quorum.sh	     kafka-server-start.sh		 kafka-transactions.sh
+connect-mirror-maker.sh       kafka-cluster.sh		       kafka-consumer-perf-test.sh  kafka-get-offsets.sh      kafka-metadata-shell.sh	     kafka-server-stop.sh		 kafka-verifiable-consumer.sh
+connect-plugin-path.sh	      kafka-configs.sh		       kafka-delegation-tokens.sh   kafka-groups.sh	      kafka-producer-perf-test.sh    kafka-share-groups.sh		 kafka-verifiable-producer.sh
+connect-standalone.sh	      kafka-console-consumer.sh        kafka-delete-records.sh	    kafka-jmx.sh	      kafka-reassign-partitions.sh   kafka-storage.sh			 trogdor.sh
+kafka-acls.sh		      kafka-console-producer.sh        kafka-dump-log.sh	    kafka-leader-election.sh  kafka-replica-verification.sh  kafka-streams-application-reset.sh  windows
+kafka-broker-api-versions.sh  kafka-console-share-consumer.sh  kafka-e2e-latency.sh	    kafka-log-dirs.sh	      kafka-run-class.sh	     kafka-topics.sh
+kafka:/$
+
+
+produce msg:
+kafka:/$ /opt/kafka/bin/kafka-console-producer.sh --topic my-topic --bootstrap-server localhost:9092
+>hi
+>hello
+>fsfsdfd
+>
+
+consume msg:
+kafka:/$ /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic my-topic \
+  --bootstrap-server localhost:9092 \
+  --from-beginning
+hi
+hello
+fsfsdfd
+
