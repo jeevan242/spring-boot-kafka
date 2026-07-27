@@ -1,6 +1,6 @@
 spring:
   application:
     name: producer
+
   kafka:
-    producer:
-      bootstrap-servers: localhost:9094
+    bootstrap-servers: localhost:9094
