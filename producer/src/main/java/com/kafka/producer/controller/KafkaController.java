@@ -1,5 +1,6 @@
 package com.kafka.producer.controller;
 
+import com.kafka.producer.model.RiderModel;
 import com.kafka.producer.service.KafkaService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,5 +18,11 @@ public class KafkaController {
     @PostMapping("/send")
     public String sendMessage(@RequestParam("msg") String message) {
     return kafkaService.sendMessage(message);
+    }
+
+    @PostMapping("/sendObj")
+    public String sendMessageObj() {
+        RiderModel riderModel = new RiderModel("rider123", 11.3, 11.6);
+        return kafkaService.sendMessageObj(riderModel);
     }
 }
